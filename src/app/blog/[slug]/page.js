@@ -1,3 +1,10 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { FiArrowLeft, FiClock } from "react-icons/fi";
+
 export default function BlogPost({ params }) {
   const posts = {
     'merhaba-dunya': {
@@ -42,37 +49,77 @@ export default function BlogPost({ params }) {
     },
   };
 
-  const post = posts[params.slug];
+  const slug = Array.isArray(params.slug) ? params.slug.join("/") : params.slug;
+  const post = posts[slug];
 
   if (!post) {
     return (
-      <section className="min-h-screen bg-surface-container-lowest text-on-surface py-20">
-        <div className="max-w-2xl mx-auto px-6 text-center">
-          <h1 className="text-4xl font-bold">Sayfa Bulunamadı</h1>
-          <p className="mt-4 text-on-surface-variant">Aradığınız makale bulunamadı.</p>
-          <a href="/blog" className="mt-8 inline-block text-primary hover:text-primary-container">
-            Blog Sayfasına Dön
-          </a>
-        </div>
-      </section>
+      <div className="min-h-screen flex flex-col justify-between relative">
+        <Header />
+        <main className="flex-grow max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-2xl">
+          <div className="text-center py-20">
+            <h1 className="text-4xl font-bold text-on-surface mb-4">Sayfa Bulunamadı</h1>
+            <p className="text-on-surface-variant mb-8">Aradığınız makale bulunamadı.</p>
+            <a href="/blog" className="inline-flex items-center gap-2 text-primary hover:text-primary-container">
+              <FiArrowLeft className="w-4 h-4" />
+              <span>Blog Sayfasına Dön</span>
+            </a>
+          </div>
+        </main>
+        <Footer />
+      </div>
     );
   }
 
   return (
-    <article className="min-h-screen bg-surface-container-lowest text-on-surface py-20">
-      <div className="max-w-2xl mx-auto px-6">
-        <nav className="mb-8">
-          <a href="/blog" className="text-primary text-sm hover:text-primary-container">
-            ← Blog'a Dön
+    <div className="min-h-screen flex flex-col justify-between relative">
+      {/* Ambient Lights */}
+      <div className="pointer-events-none fixed -top-40 left-1/4 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[140px] -z-10" />
+      <div className="pointer-events-none fixed top-1/2 -right-40 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[120px] -z-10" />
+
+      <Header />
+
+      <main className="flex-grow max-w-2xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-xl md:py-space-2xl">
+        {/* Back to Blog */}
+        <nav className="mb-space-lg">
+          <a
+            href="/blog"
+            className="inline-flex items-center gap-2 text-primary hover:text-primary-container font-code-inline text-code-inline"
+          >
+            <FiArrowLeft className="w-4 h-4" />
+            <span>Blog'a Dön</span>
           </a>
         </nav>
-        <h1 className="text-4xl font-bold mb-6">{post.title}</h1>
-        <p className="text-on-surface-variant mb-8">{post.date}</p>
-        <div
-          className="max-w-none text-on-surface-variant leading-relaxed"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-      </div>
-    </article>
+
+        <article className="flex flex-col gap-space-lg">
+          {/* Meta */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-md border-b border-outline-variant/20 pb-space-md">
+            <div>
+              <div className="font-label-mono-caps text-label-mono-caps text-primary tracking-widest uppercase mb-1">
+                Journal
+              </div>
+              <h1 className="font-display-hero text-display-hero-mobile md:text-display-hero text-on-surface tracking-tight">
+                {post.title}
+              </h1>
+            </div>
+            <div className="flex items-center gap-space-lg text-xs text-outline-variant">
+              <span className="flex items-center gap-1">
+                <FiClock className="w-3 h-3" />
+                {post.date}
+              </span>
+              <span>{post.readTime}</span>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div
+            className="prose prose-invert max-w-none leading-relaxed text-on-surface-variant"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        </article>
+      </main>
+
+      <Footer />
+    </div>
   );
 }
