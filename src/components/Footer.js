@@ -33,13 +33,13 @@ export default function Footer() {
           </a>
           <a
             className="text-on-surface-variant hover:text-primary transition-colors duration-150"
-            href="#skills"
+            href="/#skills"
           >
             Architecture
           </a>
           <a
             className="text-on-surface-variant hover:text-primary transition-colors duration-150"
-            href="#about"
+            href="/#about"
           >
             Top ↑
           </a>

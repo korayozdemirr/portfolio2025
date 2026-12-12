@@ -8,11 +8,11 @@ export default function Header() {
   const [activeNav, setActiveNav] = useState("#projects");
 
   const navLinks = [
-    { title: "About Me", link: "#about" },
+    { title: "About Me", link: "/#about" },
     { title: "Blog", link: "/blog" },
-    { title: "Projects", link: "#projects" },
-    { title: "Skills", link: "#skills" },
-    { title: "Contact", link: "#contact" },
+    { title: "Projects", link: "/#projects" },
+    { title: "Skills", link: "/#skills" },
+    { title: "Contact", link: "/#contact" },
   ];
 
   return (
