@@ -9,6 +9,7 @@ export default function Header() {
 
   const navLinks = [
     { title: "About Me", link: "#about" },
+    { title: "Blog", link: "/blog" },
     { title: "Projects", link: "#projects" },
     { title: "Skills", link: "#skills" },
     { title: "Contact", link: "#contact" },
