@@ -21,6 +21,9 @@ export const metadata = {
   title: "Koray Özdemir — Full-Stack Developer Portfolio",
   description:
     "Full-Stack Software Engineer specializing in building modern, high-performance web applications with React, Next.js, TypeScript, and Node.js.",
+  verification: {
+    google: "QFMYZ8zieGNIeDmcbi7MIjx-j5r-iKCsxgyZge0ClbQ",
+  },
 };
 
 export const viewport = {
