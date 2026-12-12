@@ -45,7 +45,7 @@ export const metadata = {
     locale: 'en_US',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-image.svg',
         width: 1200,
         height: 630,
         alt: 'Koray Özdemir Portfolio',
@@ -56,7 +56,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Koray Özdemir — Full-Stack Developer',
     description: 'React, Next.js, TypeScript ve Node.js geliştiricisi.',
-    images: ['/og-image.jpg'],
+    images: ['/og-image.svg'],
   },
   verification: {
     google: 'QFMYZ8zieGNIeDmcbi7MIjx-j5r-iKCsxgyZge0ClbQ',

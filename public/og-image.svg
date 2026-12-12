@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0e17;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f131c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grad)" />
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#31353f" stroke-width="2" rx="24" />
+  <text x="120" y="220" font-family="'Geist', sans-serif" font-size="56" font-weight="700" fill="#adc6ff">Koray Özdemir</text>
+  <text x="120" y="290" font-family="'Geist', sans-serif" font-size="32" fill="#c0c1ff">Full-Stack Developer</text>
+  <rect x="120" y="330" width="4" height="32" fill="#4d8eff" />
+  <text x="140" y="360" font-family="'JetBrains Mono', monospace" font-size="20" fill="#4d8eff">React • Next.js • TypeScript • Node.js</text>
+  <line x1="120" y1="420" x2="340" y2="420" stroke="#31353f" stroke-width="1" />
+  <text x="120" y="540" font-family="'Geist', sans-serif" font-size="18" fill="#8c909f">korayozdemir.dev</text>
+</svg>
