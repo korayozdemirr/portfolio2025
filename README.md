@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Koray Özdemir — Full-Stack Developer Portfolio
 
-## Getting Started
+Modern, performans odaklı bir full-stack geliştirici portfolyo sitesi. Next.js 15, React 19, TypeScript ve Tailwind CSS ile geliştirilmiştir.
 
-First, run the development server:
+## Özellikler
+
+- ✅ **Next.js 15 App Router** — Server Components ve streaming desteği
+- ✅ **React 19** — Modern React özellikleri
+- ✅ **TypeScript** — Tip güvenli geliştirme
+- ✅ **Tailwind CSS** — Utility-first stil yapısı
+- ✅ **Framer Motion** — Akıcı animasyonlar
+- ✅ **SEO Optimizasyonu** — Meta etiketleri, Open Graph, Twitter kartları
+- ✅ **Sitemap & Robots.txt** — Arama motoru dostu yapı
+- ✅ **Google Site Verification** — Search Console doğrulama
+- ✅ **Dark Mode** — Karanlık tema arayüzü
+- ✅ **Responsive Tasarım** — Mobil ve masaüstü uyumlu
+- ✅ **Blog Sistemi** — Makale listesi ve detay sayfaları
+- ✅ **Glassmorphism** — Modern cam efektli arayüz
+
+## Teknoloji Yığını
+
+| Katman | Teknolojiler |
+|--------|-------------|
+| Frontend | React 19, Next.js 15, TypeScript, Tailwind CSS |
+| Animasyon | Framer Motion |
+| Font | Geist Sans, Geist Mono, Inter |
+| İkonlar | React Icons (Font Awesome) |
+| Dağıtım | Vercel |
+
+## Kurulum
+
+### Gereksinimler
+- Node.js 18+
+- npm, yarn, pnpm veya bun
+
+### Adımlar
 
 ```bash
+# Depoyu klonla
+git clone https://github.com/korayozdemirr/portfolio2025.git
+
+# Klasöre gir
+cd portfolio2025
+
+# Bağımlılıkları yükle
+npm install
+# veya
+yarn install
+# veya
+pnpm install
+
+# Geliştirme sunucusunu başlat
 npm run dev
-# or
+# veya
 yarn dev
-# or
+# veya
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tarayıcıdan [http://localhost:3000](http://localhost:3000) adresine gir.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Komutlar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Komut | Açıklama |
+|-------|----------|
+| `npm run dev` | Geliştirme sunucusunu başlatır (Turbopack ile) |
+| `npm run build` | Üretim derlemesini oluşturur |
+| `npm run start` | Üretim sunucusunu başlatır |
+| `npm run lint` | ESLint ile kod denetimi yapar |
 
-## Learn More
+## Proje Yapısı
 
-To learn more about Next.js, take a look at the following resources:
+```
+portfolio2025/
+├── public/
+│   ├── og-image.svg          # Sosyal medya önizleme görseli
+│   ├── projects/             # Proje görselleri
+│   └── favicon.ico
+├── src/
+│   ├── app/
+│   │   ├── layout.js         # Kök layout ve metadata
+│   │   ├── page.js           # Ana sayfa
+│   │   ├── sitemap.js        # Sitemap.xml
+│   │   ├── robots.js         # Robots.txt
+│   │   ├── blog/
+│   │   │   ├── page.js       # Blog listesi
+│   │   │   └── [slug]/page.js # Makale detayı
+│   │   ├── ClientWrapper.js
+│   │   ├── ThemeProviderWrapper.js
+│   │   └── globals.css
+│   └── components/
+│       ├── Header.js         # Navigasyon çubuğu
+│       ├── Footer.js         # Altbilgi
+│       ├── Contact.js        # İletişim formu
+│       ├── ProjectCard.js    # Proje kartı
+│       ├── Skills.js         # Beceriler bölümü
+│       └── AnimatedSection.js
+├── tailwind.config.mjs
+├── next.config.mjs
+├── package.json
+└── README.md
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Sayfalar
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — Ana sayfa (Hakkında, Projeler, Beceriler, İletişim)
+- `/blog` — Blog yazıları listesi
+- `/blog/[slug]` — Belirli bir makalenin detayı
+- `/sitemap.xml` — Arama motorları için site haritası
+- `/robots.txt` — Tarama kuralları
 
-## Deploy on Vercel
+## Dağıtım
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Proje [Vercel](https://vercel.com) üzerinden dağıtılmaktadır. GitHub deposuna push yaptığınızda Vercel otomatik olarak yeni sürümü derleyip yayına alır.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## İletişim
+
+- **Web:** https://www.korayozdemir.dev
+- **GitHub:** https://github.com/korayozdemirr
+- **LinkedIn:** https://linkedin.com/in/korayozdemir
+- **E-posta:** korayozdemirdev@gmail.com
+
+## Lisans
+
+Bu proje kişisel portfolyo amaçlıdır. Kodları öğrenme ve ispirasyon için kullanabilirsiniz.
