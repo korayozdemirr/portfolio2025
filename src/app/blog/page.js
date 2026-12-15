@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { FiArrowLeft, FiClock, FiFileText } from "react-icons/fi";
@@ -72,9 +73,9 @@ export default function BlogPage() {
               </div>
 
               <h3 className="font-headline-md text-headline-md text-on-surface mb-space-sm group-hover:text-primary transition-colors">
-                <a href={`/blog/${post.slug}`} className="hover:underline">
+                <Link href={`/blog/${post.slug}`} className="hover:underline">
                   {post.title}
-                </a>
+                </Link>
               </h3>
 
               <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-lg">

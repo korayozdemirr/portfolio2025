@@ -1,11 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FiTerminal, FiMenu, FiX } from "react-icons/fi";
 
 export default function Header() {
+  const pathname = usePathname();
+  const isBlogRoute = pathname?.startsWith("/blog");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState("#projects");
+  const [activeNav, setActiveNav] = useState("/#about");
+
+  useEffect(() => {
+    if (isBlogRoute) return;
+    const syncHash = () => {
+      if (window.location.hash) {
+        setActiveNav(`/${window.location.hash}`);
+      } else {
+        setActiveNav("/#about");
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [isBlogRoute, pathname]);
 
   const navLinks = [
     { title: "About Me", link: "/#about" },
@@ -19,14 +37,21 @@ export default function Header() {
     <header className="w-full top-0 sticky z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-2xl shadow-surface-container-lowest/50">
       <div className="max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full flex items-center justify-between h-16">
         {/* Brand Logo */}
-        <a className="flex items-center gap-space-sm group" href="#about">
+        <Link
+          className="flex items-center gap-space-sm group"
+          href="/#about"
+          onClick={() => {
+            setActiveNav("/#about");
+            setMenuOpen(false);
+          }}
+        >
           <span className="text-code-inline font-code-inline font-bold tracking-tight text-primary group-hover:text-primary-container transition-colors">
             &lt;KO /&gt;
           </span>
           <span className="text-body-md font-body-md font-semibold tracking-tight text-on-surface">
             Koray Özdemir
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Navigation Links */}
         <nav
@@ -34,9 +59,11 @@ export default function Header() {
           className="hidden md:flex items-center gap-space-lg"
         >
           {navLinks.map((item) => {
-            const isActive = activeNav === item.link;
+            const isActive = isBlogRoute
+              ? item.link === "/blog"
+              : activeNav === item.link;
             return (
-              <a
+              <Link
                 key={item.link}
                 href={item.link}
                 onClick={() => setActiveNav(item.link)}
@@ -47,7 +74,7 @@ export default function Header() {
                 }
               >
                 {item.title}
-              </a>
+              </Link>
             );
           })}
         </nav>
@@ -77,12 +104,13 @@ export default function Header() {
           </a>
 
           {/* Resume / Contact CTA Link */}
-          <a
+          <Link
             className="hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface font-code-inline text-code-inline border border-outline-variant/40 transition-all active:scale-95"
-            href="#contact"
+            href="/#contact"
+            onClick={() => setActiveNav("/#contact")}
           >
             Resume
-          </a>
+          </Link>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -106,7 +134,7 @@ export default function Header() {
           <ul className="flex flex-col space-y-3">
             {navLinks.map((item) => (
               <li key={item.link}>
-                <a
+                <Link
                   href={item.link}
                   onClick={() => {
                     setActiveNav(item.link);
@@ -115,7 +143,7 @@ export default function Header() {
                   className="block py-1.5 font-code-inline text-code-inline text-on-surface-variant hover:text-primary transition-colors"
                 >
                   {item.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

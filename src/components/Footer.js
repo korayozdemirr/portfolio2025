@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="w-full bg-surface-container-lowest border-t border-outline-variant/30">
@@ -31,18 +33,18 @@ export default function Footer() {
           >
             LinkedIn
           </a>
-          <a
+          <Link
             className="text-on-surface-variant hover:text-primary transition-colors duration-150"
             href="/#skills"
           >
             Architecture
-          </a>
-          <a
+          </Link>
+          <Link
             className="text-on-surface-variant hover:text-primary transition-colors duration-150"
             href="/#about"
           >
             Top ↑
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

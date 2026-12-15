@@ -1,11 +1,13 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { FiArrowLeft, FiClock } from "react-icons/fi";
 
-export default function BlogPost({ params }) {
+export default function BlogPost() {
+  const params = useParams();
   const posts = {
     'merhaba-dunya': {
       title: 'Merhaba Dünya! Portfolyo Sitemi Yeniledim',
@@ -60,10 +62,10 @@ export default function BlogPost({ params }) {
           <div className="text-center py-20">
             <h1 className="text-4xl font-bold text-on-surface mb-4">Sayfa Bulunamadı</h1>
             <p className="text-on-surface-variant mb-8">Aradığınız makale bulunamadı.</p>
-            <a href="/blog" className="inline-flex items-center gap-2 text-primary hover:text-primary-container">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:text-primary-container">
               <FiArrowLeft className="w-4 h-4" />
               <span>Blog Sayfasına Dön</span>
-            </a>
+            </Link>
           </div>
         </main>
         <Footer />
@@ -82,13 +84,13 @@ export default function BlogPost({ params }) {
       <main className="flex-grow max-w-2xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-xl md:py-space-2xl">
         {/* Back to Blog */}
         <nav className="mb-space-lg">
-          <a
+          <Link
             href="/blog"
             className="inline-flex items-center gap-2 text-primary hover:text-primary-container font-code-inline text-code-inline"
           >
             <FiArrowLeft className="w-4 h-4" />
             <span>Blog'a Dön</span>
-          </a>
+          </Link>
         </nav>
 
         <article className="flex flex-col gap-space-lg">
