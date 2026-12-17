@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { FiClock, FiFileText } from "react-icons/fi";
-import { posts } from "@/data/posts";
+import { getAllPosts } from "@/data/posts";
 
 export const metadata = {
   title: "Blog",
   description:
-    "Geliştirme sürecim, öğrendiğim yeni teknolojiler ve projelerim hakkında yazılar.",
+    "Articles on software engineering, Next.js, React, TypeScript, and lessons learned while building projects.",
   alternates: {
     canonical: "/blog",
   },
 };
 
 export default function BlogPage() {
+  const posts = getAllPosts();
   return (
     <main className="flex-grow max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-xl md:py-space-2xl flex flex-col gap-space-2xl">
       {/* Section Header */}
@@ -26,7 +27,7 @@ export default function BlogPage() {
             </h1>
           </div>
           <p className="font-body-md text-body-md text-on-surface-variant max-w-md">
-            Geliştirme sürecim, öğrendiğim yeni şeyler ve projelerim hakkında yazılar.
+            Notes on my development workflow, new technologies I&apos;m exploring, and lessons from building projects.
           </p>
         </div>
       </section>
@@ -41,7 +42,7 @@ export default function BlogPage() {
             <div className="flex items-center gap-2 mb-space-md">
               <FiFileText className="w-4 h-4 text-primary" />
               <span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant">
-                Makale
+                Article
               </span>
             </div>
 

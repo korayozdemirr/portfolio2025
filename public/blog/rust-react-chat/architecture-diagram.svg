@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#4d8eff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#adc6ff"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0e17"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Title -->
+  <text x="60" y="64" fill="#adc6ff" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">ARCHITECTURE // WEBSOCKET FAN-OUT</text>
+  <text x="60" y="102" fill="#dfe2ef" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Rust (Axum + Tokio) &amp; React Real-Time Chat</text>
+
+  <!-- Left: React Client -->
+  <rect x="60" y="210" width="270" height="210" rx="18" fill="#111827" stroke="rgba(173,198,255,0.35)" stroke-width="1.5"/>
+  <circle cx="90" cy="242" r="6" fill="#10b981"/>
+  <text x="108" y="247" fill="#10b981" font-family="monospace" font-size="13" font-weight="600">CLIENT // VITE + REACT</text>
+  <text x="86" y="290" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">React Chat UI</text>
+  <text x="86" y="322" fill="#94a3b8" font-family="monospace" font-size="13">• WebSocket (/ws)</text>
+  <text x="86" y="348" fill="#94a3b8" font-family="monospace" font-size="13">• Auto-Reconnect</text>
+  <text x="86" y="374" fill="#94a3b8" font-family="monospace" font-size="13">• Live Online Count</text>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="335" y1="295" x2="430" y2="295" stroke="#adc6ff" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="346" y="280" fill="#adc6ff" font-family="monospace" font-size="12">JSON msg</text>
+  <line x1="435" y1="340" x2="340" y2="340" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="346" y="362" fill="#10b981" font-family="monospace" font-size="12">ws stream</text>
+
+  <!-- Center: Rust Axum Server -->
+  <rect x="440" y="165" width="320" height="300" rx="20" fill="#111827" stroke="#4d8eff" stroke-width="2"/>
+  <text x="468" y="205" fill="#4d8eff" font-family="monospace" font-size="13" font-weight="700">BACKEND // RUST + TOKIO</text>
+  <text x="468" y="242" fill="#ffffff" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Axum Server (:8080)</text>
+
+  <!-- Inner Broadcast Box -->
+  <rect x="468" y="268" width="264" height="92" rx="12" fill="#0a0e17" stroke="rgba(16,185,129,0.45)" stroke-width="1.5"/>
+  <text x="488" y="298" fill="#10b981" font-family="monospace" font-size="14" font-weight="700">tokio::sync::broadcast</text>
+  <text x="488" y="324" fill="#cbd5e1" font-family="monospace" font-size="12">Lock-free multi-consumer</text>
+  <text x="488" y="344" fill="#cbd5e1" font-family="monospace" font-size="12">message fan-out channel</text>
+
+  <!-- State Box -->
+  <rect x="468" y="376" width="264" height="62" rx="12" fill="#0a0e17" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="488" y="403" fill="#adc6ff" font-family="monospace" font-size="13" font-weight="600">Arc&lt;AtomicUsize&gt;</text>
+  <text x="488" y="424" fill="#94a3b8" font-family="monospace" font-size="12">Real-time online_count</text>
+
+  <!-- Arrows Center -> Right Clients -->
+  <line x1="765" y1="255" x2="875" y2="205" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="765" y1="315" x2="875" y2="315" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="765" y1="375" x2="875" y2="425" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Right: Connected Clients -->
+  <rect x="885" y="155" width="255" height="92" rx="14" fill="#111827" stroke="rgba(16,185,129,0.35)" stroke-width="1.5"/>
+  <circle cx="912" cy="186" r="5" fill="#10b981"/>
+  <text x="928" y="191" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Client A (@koray)</text>
+  <text x="912" y="220" fill="#94a3b8" font-family="monospace" font-size="12">Receives broadcast &lt;1ms</text>
+
+  <rect x="885" y="269" width="255" height="92" rx="14" fill="#111827" stroke="rgba(16,185,129,0.35)" stroke-width="1.5"/>
+  <circle cx="912" cy="300" r="5" fill="#10b981"/>
+  <text x="928" y="305" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Client B (@alex)</text>
+  <text x="912" y="334" fill="#94a3b8" font-family="monospace" font-size="12">Receives broadcast &lt;1ms</text>
+
+  <rect x="885" y="383" width="255" height="92" rx="14" fill="#111827" stroke="rgba(16,185,129,0.35)" stroke-width="1.5"/>
+  <circle cx="912" cy="414" r="5" fill="#10b981"/>
+  <text x="928" y="419" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Client C (@sara)</text>
+  <text x="912" y="448" fill="#94a3b8" font-family="monospace" font-size="12">Receives broadcast &lt;1ms</text>
+
+  <!-- Footer -->
+  <text x="60" y="575" fill="#64748b" font-family="monospace" font-size="13">korayozdemir.dev // github.com/korayozdemirr/rust-react-chat</text>
+</svg>

@@ -1,9 +1,9 @@
-import { posts } from "@/data/posts";
+import { getAllPosts } from "@/data/posts";
 
 export default function sitemap() {
   const baseUrl = "https://www.korayozdemir.dev";
 
-  const blogEntries = posts.map((post) => ({
+  const blogEntries = getAllPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly",
