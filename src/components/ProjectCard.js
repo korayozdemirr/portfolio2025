@@ -1,17 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FiTerminal,
-  FiCheckCircle,
-  FiFileText,
+  FiGlobe,
+  FiMessageSquare,
   FiArrowUpRight,
   FiCheck,
-  FiRefreshCw,
+  FiBookOpen,
 } from "react-icons/fi";
 
 export default function ProjectCard({ project, index }) {
-  const isNoteSphere = project.id === "notesphere";
+  const isRustChat = project.id === "rust-react-chat";
 
   return (
     <motion.div
@@ -25,57 +26,49 @@ export default function ProjectCard({ project, index }) {
         {/* Monospace Serial Header */}
         <div className="flex items-center justify-between text-label-mono-sm font-label-mono-sm text-outline">
           <span className="text-primary font-semibold">{project.serial}</span>
-          {isNoteSphere ? (
+          {isRustChat ? (
             <FiTerminal className="w-[18px] h-[18px] text-outline group-hover:text-primary transition-colors" />
           ) : (
-            <FiCheckCircle className="w-[18px] h-[18px] text-outline group-hover:text-primary transition-colors" />
+            <FiGlobe className="w-[18px] h-[18px] text-outline group-hover:text-primary transition-colors" />
           )}
         </div>
 
-        {/* Synthetic Engineering UI Mockup Window (Code-First, No Photos) */}
-        {isNoteSphere ? (
+        {/* Synthetic Engineering UI Mockup Window */}
+        {isRustChat ? (
           <div className="rounded-lg bg-surface-container-lowest border border-outline-variant/30 overflow-hidden shadow-inner">
             {/* Window Chrome */}
             <div className="bg-surface-container-low px-3 py-2 border-b border-outline-variant/20 flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant/80 ml-2">
-                  NoteSphere App — Cloud Workspace
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant/80 ml-2 truncate">
+                  RustPulse // ws://localhost:8080/ws
                 </span>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] font-label-mono-sm bg-tertiary/10 text-tertiary border border-tertiary/30">
-                Synced (0ms)
+              <span className="px-2 py-0.5 rounded text-[10px] font-label-mono-sm bg-tertiary/10 text-tertiary border border-tertiary/30 shrink-0">
+                Connected • 3 Online
               </span>
             </div>
-            {/* Mock Editor Area */}
-            <div className="p-4 flex flex-col gap-3 font-code-inline text-body-sm">
+            {/* Mock WebSocket Chat Stream */}
+            <div className="p-4 flex flex-col gap-2.5 font-code-inline text-body-sm">
               <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
                 <div className="flex items-center gap-2 text-on-surface font-semibold">
-                  <FiFileText className="text-primary w-4 h-4 shrink-0" />
-                  <span className="truncate">System Distributed Cache.md</span>
+                  <FiMessageSquare className="text-primary w-4 h-4 shrink-0" />
+                  <span className="truncate">tokio::sync::broadcast</span>
                 </div>
-                <div className="hidden sm:flex items-center gap-2">
-                  <span className="px-1.5 py-0.5 rounded bg-surface-variant text-[11px] text-on-surface-variant">
-                    #Architecture
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-surface-variant text-[11px] text-on-surface-variant">
-                    #Redis
-                  </span>
-                </div>
+                <span className="px-1.5 py-0.5 rounded bg-surface-variant text-[11px] text-tertiary">
+                  &lt;1ms fan-out
+                </span>
               </div>
-              <div className="space-y-1.5 text-on-surface-variant/80">
-                <p className="text-primary font-medium">
-                  ## High-Throughput Node Invalidation
+              <div className="space-y-1.5 text-on-surface-variant/90 text-xs">
+                <p>
+                  <span className="text-tertiary">@alex:</span> Axum WebSocket
+                  server is live on :8080!
                 </p>
                 <p>
-                  • Multi-region write replication verified across 3
-                  availability zones.
-                </p>
-                <p>
-                  • Optimistic mutations with automatic rollback on network
-                  failure.
+                  <span className="text-primary">@koray:</span> Broadcast
+                  channel delivering frames with zero lock contention.
                 </p>
               </div>
             </div>
@@ -84,43 +77,43 @@ export default function ProjectCard({ project, index }) {
           <div className="rounded-lg bg-surface-container-lowest border border-outline-variant/30 overflow-hidden shadow-inner">
             {/* Window Chrome */}
             <div className="bg-surface-container-low px-3 py-2 border-b border-outline-variant/20 flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
-                <span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant/80 ml-2">
-                  TaskEngine // Live State Dispatcher
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-outline-variant/60 shrink-0"></span>
+                <span className="font-label-mono-sm text-label-mono-sm text-on-surface-variant/80 ml-2 truncate">
+                  korayozdemir.dev // Next.js 15 App Router
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-primary font-label-mono-sm text-[10px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping"></span>
-                <span>75% Velocity</span>
+              <div className="flex items-center gap-1.5 text-tertiary font-label-mono-sm text-[10px] shrink-0">
+                <span className="h-1.5 w-1.5 rounded-full bg-tertiary animate-ping"></span>
+                <span>13/13 SSG</span>
               </div>
             </div>
-            {/* Mock Kanban Task List */}
+            {/* Mock Architecture Telemetry */}
             <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-code-inline text-body-sm">
-              <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex flex-col gap-1.5">
+              <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px] text-tertiary">
-                  <span>TASK-841</span>
+                  <span>CONTENT // SSG</span>
                   <FiCheck className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-on-surface font-medium text-xs">
-                  Implement Optimistic Update Handler
+                  Markdown Blog Engine
                 </span>
                 <span className="text-[10px] text-outline">
-                  Firebase Realtime listener
+                  gray-matter + JSON-LD SEO
                 </span>
               </div>
-              <div className="p-2.5 rounded bg-surface-container-low border border-primary/30 flex flex-col gap-1.5">
+              <div className="p-2.5 rounded bg-surface-container-low border border-primary/30 flex flex-col gap-1">
                 <div className="flex items-center justify-between text-[11px] text-primary">
-                  <span>TASK-842</span>
-                  <FiRefreshCw className="w-3.5 h-3.5" />
+                  <span>API // ROUTE</span>
+                  <FiCheck className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-on-surface font-medium text-xs">
-                  Offline IndexedDB Fallback
+                  POST /api/contact
                 </span>
                 <span className="text-[10px] text-outline">
-                  Background service sync
+                  Server validation + Resend
                 </span>
               </div>
             </div>
@@ -138,7 +131,7 @@ export default function ProjectCard({ project, index }) {
         </div>
       </div>
 
-      {/* Bottom: Tech Stack Chips & Action */}
+      {/* Bottom: Tech Stack Chips & Actions */}
       <div className="pt-space-md mt-space-md border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-space-sm">
         <div className="flex flex-wrap gap-1.5 font-label-mono-sm text-label-mono-sm">
           {project.technologies.map((tech) => (
@@ -150,15 +143,27 @@ export default function ProjectCard({ project, index }) {
             </span>
           ))}
         </div>
-        <a
-          className="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-code-inline text-code-inline font-medium group/link"
-          href={project.github}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <span>View on GitHub</span>
-          <FiArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-        </a>
+
+        <div className="flex items-center gap-4">
+          {project.blogUrl && (
+            <Link
+              className="inline-flex items-center gap-1.5 text-tertiary hover:text-tertiary/80 font-code-inline text-code-inline font-medium"
+              href={project.blogUrl}
+            >
+              <FiBookOpen className="w-4 h-4" />
+              <span>Read Article</span>
+            </Link>
+          )}
+          <a
+            className="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-code-inline text-code-inline font-medium group/link"
+            href={project.github}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <span>View on GitHub</span>
+            <FiArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
       </div>
     </motion.div>
   );

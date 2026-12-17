@@ -20,22 +20,24 @@ export default function Home() {
 
   const projects = [
     {
-      id: "notesphere",
-      serial: "[01] // ARCHITECTURE • PRODUCTIVITY",
-      name: "NoteSphere",
+      id: "rust-react-chat",
+      serial: "[01] // REAL-TIME • RUST + REACT",
+      name: "RustPulse Chat",
       description:
-        "NoteSphere is a modern note-taking application built with React, Firebase, and Tailwind CSS. It provides a clean and intuitive interface for creating, organizing, and managing your notes with real-time synchronization.",
-      github: "https://github.com/korayozdemirr/Notesphere",
-      technologies: ["React", "Firebase", "Tailwind CSS", "TypeScript"],
+        "A full-stack real-time WebSocket chat application powered by a Rust (Axum + Tokio) backend using lock-free broadcast channels and a React 19 + Tailwind CSS frontend.",
+      github: "https://github.com/korayozdemirr/rust-react-chat",
+      blogUrl: "/blog/realtime-chat-with-rust-and-react",
+      technologies: ["Rust", "Axum", "Tokio", "React 19", "WebSockets"],
     },
     {
-      id: "react-todo",
-      serial: "[02] // REAL-TIME • STATE ENGINE",
-      name: "React TODO App",
+      id: "portfolio2025",
+      serial: "[02] // FULL-STACK • NEXT.JS 15",
+      name: "Developer Portfolio & Blog",
       description:
-        "A clean, fast task management app built with React, TypeScript, Tailwind CSS and Firebase with real-time sync. Engineered with optimistic UI updates and robust offline fallback states.",
-      github: "https://github.com/korayozdemirr/React-Todo",
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Firebase"],
+        "Obsidian-themed personal portfolio and Markdown SSG technical blog built with Next.js 15 App Router, React 19, Tailwind CSS, JSON-LD SEO, and a server-side Contact API.",
+      github: "https://github.com/korayozdemirr/portfolio2025",
+      liveUrl: "https://www.korayozdemir.dev",
+      technologies: ["Next.js 15", "React 19", "Tailwind CSS", "Markdown SSG"],
     },
   ];
 
