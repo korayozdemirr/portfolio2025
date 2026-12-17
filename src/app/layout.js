@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import ClientWrapper from "./ClientWrapper";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,6 +20,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL('https://www.korayozdemir.dev'),
   title: {
     template: '%s | Koray Özdemir',
     default: 'Koray Özdemir — Full-Stack Developer Portfolio',
@@ -38,7 +41,7 @@ export const metadata = {
   openGraph: {
     title: 'Koray Özdemir — Full-Stack Developer Portfolio',
     description:
-      'React, Next.js, TypeScript ve Node.js ile modern web uygulamaları geliştiriyorum.',
+      'Full-Stack Software Engineer building modern, high-performance web applications with React, Next.js, TypeScript, and Node.js.',
     url: 'https://www.korayozdemir.dev',
     siteName: 'Koray Özdemir',
     type: 'website',
@@ -55,7 +58,8 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Koray Özdemir — Full-Stack Developer',
-    description: 'React, Next.js, TypeScript ve Node.js geliştiricisi.',
+    description:
+      'Full-Stack Software Engineer building modern web applications with React, Next.js, TypeScript, and Node.js.',
     images: ['/og-image.svg'],
   },
   verification: {
@@ -70,11 +74,20 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} bg-surface-container-lowest text-on-surface antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen obsidian-grid-pattern relative flex flex-col justify-between`}
       >
-        <ClientWrapper>{children}</ClientWrapper>
+        <ClientWrapper>
+          <div className="min-h-screen flex flex-col justify-between relative">
+            {/* Ambient Atmospheric Vertex Lights */}
+            <div className="pointer-events-none fixed -top-40 left-1/4 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[140px] -z-10" />
+            <div className="pointer-events-none fixed top-1/2 -right-40 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[120px] -z-10" />
+            <Header />
+            {children}
+            <Footer />
+          </div>
+        </ClientWrapper>
       </body>
     </html>
   );

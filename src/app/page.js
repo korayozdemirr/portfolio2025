@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import ProjectCard from "@/components/ProjectCard";
@@ -52,14 +50,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between relative">
-      {/* Ambient Atmospheric Vertex Lights */}
-      <div className="pointer-events-none fixed -top-40 left-1/4 w-[600px] h-[600px] bg-primary-container/10 rounded-full blur-[140px] -z-10" />
-      <div className="pointer-events-none fixed top-1/2 -right-40 w-[500px] h-[500px] bg-secondary-container/10 rounded-full blur-[120px] -z-10" />
-
-      <Header />
-
-      {/* Main Content Canvas */}
+      /* Main Content Canvas */
       <main className="flex-grow max-w-7xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-xl md:py-space-2xl flex flex-col gap-space-2xl">
         {/* Hero Section (Code-First Asymmetric Engineering Layout — Strictly No Portrait Photo) */}
         <section
@@ -200,7 +191,7 @@ export default function Home() {
                 {activeTab === "config" ? (
                   <>
                     <div className="text-on-surface-variant/50 font-label-mono-sm pb-2">
-                      // FullStack Profile Definition v2.5
+                      {"// FullStack Profile Definition v2.5"}
                     </div>
                     <pre className="text-on-surface">
                       <code>
@@ -296,7 +287,7 @@ export default function Home() {
                 ) : (
                   <>
                     <div className="text-on-surface-variant/50 font-label-mono-sm pb-2">
-                      // Runtime System Telemetry &amp; Benchmarks
+                      {"// Runtime System Telemetry & Benchmarks"}
                     </div>
                     <pre className="text-on-surface">
                       <code>
@@ -410,8 +401,5 @@ export default function Home() {
         {/* Contact Section */}
         <Contact />
       </main>
-
-      <Footer />
-    </div>
   );
 }

@@ -17,6 +17,7 @@ export default function Contact() {
     message: "",
   });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -39,14 +40,30 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError("");
     if (!validateForm()) return;
 
     setIsSubmitting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setSubmitError(
+          data.error || "Unable to send message right now. Please try email directly."
+        );
+        return;
+      }
+
       setFormData({ name: "", email: "", message: "" });
       setSubmitted(true);
       setTimeout(() => setSubmitted(false), 4000);
+    } catch {
+      setSubmitError("Network error while sending message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -87,19 +104,29 @@ export default function Contact() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-space-md" noValidate>
             {/* Name Input */}
             <div className="flex flex-col gap-1.5">
-              <label className="font-code-inline text-code-inline text-on-surface-variant">
+              <label
+                htmlFor="contact-name"
+                className="font-code-inline text-code-inline text-on-surface-variant"
+              >
                 Your Name *
               </label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "contact-name-error" : undefined}
                 placeholder="e.g. Alex Mercer"
                 className="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-all"
               />
               {errors.name && (
-                <span className="text-xs text-error font-code-inline">
+                <span
+                  id="contact-name-error"
+                  role="alert"
+                  className="text-xs text-error font-code-inline"
+                >
                   {errors.name}
                 </span>
               )}
@@ -107,19 +134,29 @@ export default function Contact() {
 
             {/* Email Input */}
             <div className="flex flex-col gap-1.5">
-              <label className="font-code-inline text-code-inline text-on-surface-variant">
+              <label
+                htmlFor="contact-email"
+                className="font-code-inline text-code-inline text-on-surface-variant"
+              >
                 Your Email *
               </label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "contact-email-error" : undefined}
                 placeholder="e.g. alex@enterprise.com"
                 className="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md transition-all"
               />
               {errors.email && (
-                <span className="text-xs text-error font-code-inline">
+                <span
+                  id="contact-email-error"
+                  role="alert"
+                  className="text-xs text-error font-code-inline"
+                >
                   {errors.email}
                 </span>
               )}
@@ -127,23 +164,39 @@ export default function Contact() {
 
             {/* Message Textarea */}
             <div className="flex flex-col gap-1.5">
-              <label className="font-code-inline text-code-inline text-on-surface-variant">
+              <label
+                htmlFor="contact-message"
+                className="font-code-inline text-code-inline text-on-surface-variant"
+              >
                 Your Message *
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 rows={4}
                 value={formData.message}
                 onChange={handleChange}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "contact-message-error" : undefined}
                 placeholder="Tell me about your project scope, timeline, and goals..."
                 className="w-full px-4 py-3 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md resize-none transition-all"
               />
               {errors.message && (
-                <span className="text-xs text-error font-code-inline">
+                <span
+                  id="contact-message-error"
+                  role="alert"
+                  className="text-xs text-error font-code-inline"
+                >
                   {errors.message}
                 </span>
               )}
             </div>
+
+            {submitError && (
+              <p role="alert" className="text-xs text-error font-code-inline">
+                {submitError}
+              </p>
+            )}
 
             {/* Submit Button */}
             <button

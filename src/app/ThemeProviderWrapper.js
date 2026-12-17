@@ -1,7 +1,7 @@
 "use client";
 
 import { ThemeProvider, useTheme } from "next-themes";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 
 function ThemeColorMeta() {
   const { resolvedTheme } = useTheme();
@@ -20,14 +20,6 @@ function ThemeColorMeta() {
 }
 
 export default function ThemeProviderWrapper({ children }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} themes={["dark", "light"]}>
       <ThemeColorMeta />
