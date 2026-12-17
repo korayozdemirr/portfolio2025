@@ -21,6 +21,9 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL('https://www.korayozdemir.dev'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     template: '%s | Koray Özdemir',
     default: 'Koray Özdemir — Full-Stack Developer Portfolio',
@@ -73,11 +76,53 @@ export const viewport = {
 };
 
 export default function RootLayout({ children }) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.korayozdemir.dev/#person",
+        name: "Koray Özdemir",
+        alternateName: "Koray Ozdemir",
+        url: "https://www.korayozdemir.dev",
+        jobTitle: "Full-Stack Software Engineer",
+        description:
+          "Full-Stack Software Engineer specializing in building modern, high-performance web applications with React, Next.js, TypeScript, and Node.js.",
+        knowsAbout: [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Tailwind CSS",
+          "MongoDB",
+          "Firebase",
+        ],
+        sameAs: [
+          "https://github.com/korayozdemirr",
+          "https://linkedin.com/in/korayozdemir",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.korayozdemir.dev/#website",
+        url: "https://www.korayozdemir.dev",
+        name: "Koray Özdemir — Full-Stack Developer Portfolio",
+        publisher: {
+          "@id": "https://www.korayozdemir.dev/#person",
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} bg-surface-container-lowest text-on-surface antialiased font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen obsidian-grid-pattern relative flex flex-col justify-between`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ClientWrapper>
           <div className="min-h-screen flex flex-col justify-between relative">
             {/* Ambient Atmospheric Vertex Lights */}

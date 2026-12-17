@@ -6,6 +6,9 @@ export const metadata = {
   title: "Blog",
   description:
     "Geliştirme sürecim, öğrendiğim yeni teknolojiler ve projelerim hakkında yazılar.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPage() {

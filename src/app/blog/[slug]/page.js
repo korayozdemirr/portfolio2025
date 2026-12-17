@@ -19,6 +19,9 @@ export async function generateMetadata({ params }) {
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
   };
 }
 
@@ -44,8 +47,27 @@ export default async function BlogPost({ params }) {
     );
   }
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    url: `https://www.korayozdemir.dev/blog/${post.slug}`,
+    author: {
+      "@type": "Person",
+      "@id": "https://www.korayozdemir.dev/#person",
+      name: "Koray Özdemir",
+      url: "https://www.korayozdemir.dev",
+    },
+  };
+
   return (
     <main className="flex-grow max-w-2xl mx-auto px-margin md:px-margin-md lg:px-margin-lg w-full py-space-xl md:py-space-2xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       {/* Back to Blog */}
       <nav className="mb-space-lg">
         <Link
